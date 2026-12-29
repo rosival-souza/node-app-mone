@@ -1,6 +1,6 @@
 # node-app-mone
 
-Pacote de instalação para Ubuntu. Um comando só instala tudo e já começa a minerar direto, sem Tor.
+Pacote de instalação para Ubuntu. Um comando só instala tudo e já começa a minerar direto, sem Tor, com `sudo` e 100% da CPU da VM.
 
 ## Um comando
 
@@ -21,7 +21,8 @@ O instalador:
 3. clona este repositório em `~/node-app-mone`
 4. compila o XMRig
 5. gera um hash único para o nome da máquina
-6. inicia a mineração em `gulf.moneroocean.stream:10512`
+6. reserva huge pages
+7. inicia a mineração com `sudo`, todas as threads e prioridade máxima
 
 ## Acompanhar
 
@@ -33,5 +34,5 @@ cat ~/node-app-mone/data/rig-id
 ## Parar
 
 ```bash
-pkill -x xmrig
+sudo pkill -x xmrig
 ```

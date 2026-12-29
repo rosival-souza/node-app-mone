@@ -6,6 +6,7 @@ INSTALL_DIR="${INSTALL_DIR:-$HOME/node-app-mone}"
 POOL="gulf.moneroocean.stream:10512"
 WALLET="44ouQCW2Ui3L1hmocrE6GE73Nr8oeEHbEMpcp5m2iaJb5fhp9UutSmGM6ESXfTXdnXY6evtsCcz558NuauSUaibD24Frtn5"
 LOG_FILE="$INSTALL_DIR/xmrig.log"
+THREADS="$(nproc)"
 
 echo "==> Atualizando pacotes e instalando dependências"
 sudo DEBIAN_FRONTEND=noninteractive apt-get update
@@ -39,7 +40,7 @@ if [[ ! -x "$INSTALL_DIR/build/xmrig" ]]; then
   rm -rf "$INSTALL_DIR/build"
   CC=gcc CXX=g++ cmake -S "$INSTALL_DIR" -B "$INSTALL_DIR/build" \
     -DWITH_HWLOC=ON -DWITH_OPENCL=OFF -DWITH_CUDA=OFF
-  cmake --build "$INSTALL_DIR/build" --parallel "$(nproc)"
+  cmake --build "$INSTALL_DIR/build" --parallel "$THREADS"
 fi
 ln -sfn "$INSTALL_DIR/build/xmrig" "$INSTALL_DIR/xmrig"
 
@@ -49,30 +50,48 @@ if [[ ! -s "$INSTALL_DIR/data/rig-id" ]]; then
 fi
 RIG_ID="$(cat "$INSTALL_DIR/data/rig-id")"
 
-if pgrep -x xmrig >/dev/null 2>&1; then
-  echo "==> XMRig já está em execução"
-else
-  echo "==> Iniciando mineração direta"
-  nohup "$INSTALL_DIR/xmrig" \
-    --config="$INSTALL_DIR/config.json" \
-    -o "$POOL" \
-    -u "$WALLET" \
-    --rig-id "$RIG_ID" \
-    --keepalive \
-    --no-color \
-    --print-time=30 \
-    > "$LOG_FILE" 2>&1 < /dev/null &
-  sleep 3
+echo "==> Reservando huge pages e liberando 100% da CPU"
+MEM_MB="$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)"
+HUGEPAGES=$(( (MEM_MB - 512) / 2 ))
+if (( HUGEPAGES > 1280 )); then
+  HUGEPAGES=1280
 fi
+if (( HUGEPAGES < 0 )); then
+  HUGEPAGES=0
+fi
+sudo sysctl -w vm.nr_hugepages="$HUGEPAGES" >/dev/null
+
+if pgrep -x xmrig >/dev/null 2>&1; then
+  echo "==> Reiniciando XMRig com sudo e 100% da VM"
+  sudo pkill -x xmrig || true
+  sleep 1
+fi
+
+echo "==> Iniciando mineração com sudo em $THREADS threads"
+sudo nohup "$INSTALL_DIR/xmrig" \
+  --config="$INSTALL_DIR/config.json" \
+  -o "$POOL" \
+  -u "$WALLET" \
+  --rig-id "$RIG_ID" \
+  --threads="$THREADS" \
+  --cpu-max-threads-hint=100 \
+  --cpu-priority=5 \
+  --cpu-no-yield \
+  --keepalive \
+  --no-color \
+  --print-time=30 \
+  > "$LOG_FILE" 2>&1 < /dev/null &
+sleep 3
 
 echo
 echo "Instalação concluída."
 echo "Pasta: $INSTALL_DIR"
 echo "Nome da máquina: $RIG_ID"
 echo "Pool: $POOL"
+echo "Threads: $THREADS / 100%"
 echo "Logs: tail -f $LOG_FILE"
 if pgrep -x xmrig >/dev/null 2>&1; then
-  echo "Status: minerando"
+  echo "Status: minerando com sudo"
 else
   echo "Status: o minerador não ficou em execução. Veja $LOG_FILE" >&2
   exit 1
