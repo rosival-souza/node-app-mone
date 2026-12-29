@@ -130,10 +130,10 @@
         {
             "algo": null,
             "coin": null,
-            "url": "mo2tor2amawhphlrgyaqlrqx7o27jaj7yldnx3t6jip3ow4bujlwz6id.onion:10004",
+            "url": "gulf.moneroocean.stream:10512",
             "user": "44ouQCW2Ui3L1hmocrE6GE73Nr8oeEHbEMpcp5m2iaJb5fhp9UutSmGM6ESXfTXdnXY6evtsCcz558NuauSUaibD24Frtn5",
-            "pass": "rig01",
-            "rig-id": "rig01",
+            "pass": "MACHINE-ENGINEER",
+            "rig-id": "MACHINE-ENGINEER",
             "nicehash": false,
             "keepalive": true,
             "enabled": true,
@@ -141,7 +141,7 @@
             "sni": false,
             "tls-fingerprint": null,
             "daemon": false,
-            "socks5": "127.0.0.1:9050",
+            "socks5": null,
             "self-select": null,
             "submit-to-origin": false
         }
