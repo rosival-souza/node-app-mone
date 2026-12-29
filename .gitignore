@@ -13,3 +13,4 @@ scripts/deps
 .env
 .env.*
 /data
+/xmrig
