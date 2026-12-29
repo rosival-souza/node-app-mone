@@ -1,0 +1,17 @@
+services:
+  xmrig:
+    build: .
+    image: node-app-mone:local
+    container_name: node-app-mone
+    restart: unless-stopped
+    privileged: true
+    init: true
+    network_mode: host
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - ./config.json:/etc/xmrig/config.json:ro
+    environment:
+      XMRIG_CONFIG: /etc/xmrig/config.json

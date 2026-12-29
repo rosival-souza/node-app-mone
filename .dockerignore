@@ -1,0 +1,15 @@
+.git
+.gitignore
+build
+.agents
+.aws
+.codex
+.github
+.idea
+.vscode
+doc
+tests
+*.md
+run_tests.js
+package.json
+CMakeLists.txt.user
