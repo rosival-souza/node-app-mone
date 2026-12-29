@@ -13,5 +13,7 @@ services:
         hard: -1
     volumes:
       - ./config.json:/etc/xmrig/config.json:ro
+      - ./data:/var/lib/xmrig
     environment:
       XMRIG_CONFIG: /etc/xmrig/config.json
+      XMRIG_STATE_DIR: /var/lib/xmrig

@@ -13,7 +13,7 @@ cd node-app-mone
 bash install.sh
 ```
 
-O `install.sh` instala Docker se precisar, compila a imagem e sobe o container.
+O `install.sh` instala Docker se precisar, compila a imagem e sobe o container. Na primeira subida, cada instalação gera um hash próprio e usa esse valor como nome da máquina (`rig-id`). O hash fica em `data/rig-id` e permanece o mesmo nos reinícios.
 
 ## Comandos
 

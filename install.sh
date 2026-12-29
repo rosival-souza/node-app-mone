@@ -46,4 +46,11 @@ cd "$INSTALL_DIR"
 "${DOCKER[@]}" compose up -d --build
 "${DOCKER[@]}" compose ps
 echo
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  [ -f "$INSTALL_DIR/data/rig-id" ] && break
+  sleep 1
+done
+if [ -f "$INSTALL_DIR/data/rig-id" ]; then
+  echo "Nome da máquina: $(cat "$INSTALL_DIR/data/rig-id")"
+fi
 echo "Minerador iniciado. Logs: ${DOCKER[*]} compose logs -f"
