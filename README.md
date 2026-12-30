@@ -36,3 +36,14 @@ cat ~/node-app-mone/data/rig-id
 ```bash
 sudo pkill -x xmrig
 ```
+
+## Reinstalação automática
+
+Em uma VM com `systemd`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rosival-souza/node-app-mone/main/reinstall.sh -o /tmp/reinstall.sh
+sudo bash /tmp/reinstall.sh
+```
+
+O `reinstall.sh` instala um timer que baixa e executa `install-all.sh` a cada 30 minutos.
