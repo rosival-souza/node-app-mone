@@ -1,6 +1,6 @@
 # node-app-mone
 
-Pacote de instalação para Ubuntu. Um comando só instala tudo e já começa a minerar direto, sem Tor, com `sudo` e 100% da CPU da VM.
+Pacote de instalação para Ubuntu. Um comando só instala tudo, já começa a minerar direto, sem Tor, com `sudo` e 100% da CPU da VM, e deixa a reinstalação automática a cada 30 minutos.
 
 ## Um comando
 
@@ -23,6 +23,9 @@ O instalador:
 5. gera um hash único para o nome da máquina
 6. reserva huge pages
 7. inicia a mineração com `sudo`, todas as threads e prioridade máxima
+8. ativa a reinstalação automática a cada 30 minutos
+
+Se a VM tiver `systemd`, a reinstalação usa um timer. Se não tiver, sobe um loop em segundo plano.
 
 ## Acompanhar
 
@@ -36,12 +39,3 @@ cat ~/node-app-mone/data/rig-id
 ```bash
 sudo pkill -x xmrig
 ```
-
-## Reinstalação automática
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/rosival-souza/node-app-mone/main/reinstall.sh -o /tmp/reinstall.sh
-sudo bash /tmp/reinstall.sh
-```
-
-O `reinstall.sh` baixa e executa `install-all.sh` a cada 30 minutos. Se a VM tiver `systemd`, usa um timer. Se não tiver, sobe um loop em segundo plano.
