@@ -12,7 +12,7 @@ META_DIR="/var/lib/node-app-mone"
 setup_auto_reinstall() {
   local install_user install_home
 
-  echo "==> Ativando reinstalação automática a cada 30 minutos"
+  echo "==> Ativando reinstalação automática a cada 1 hora"
 
   if [[ ${EUID} -eq 0 && -s "$META_DIR/user" && -s "$META_DIR/home" ]]; then
     install_user="$(cat "$META_DIR/user")"
@@ -61,10 +61,10 @@ UNIT
 
     sudo tee /etc/systemd/system/node-app-mone-reinstall.timer >/dev/null <<'UNIT'
 [Unit]
-Description=Reinstalar node-app-mone a cada 30 minutos
+Description=Reinstalar node-app-mone a cada 1 hora
 
 [Timer]
-OnCalendar=*:0/30
+OnCalendar=hourly
 Persistent=true
 Unit=node-app-mone-reinstall.service
 
@@ -74,22 +74,21 @@ UNIT
 
     sudo systemctl daemon-reload
     sudo systemctl enable --now node-app-mone-reinstall.timer
-    echo "Reinstalação automática: timer systemd a cada 30 minutos."
+    echo "Reinstalação automática: timer systemd a cada 1 hora."
   else
     sudo bash -c '
       pid_file=/var/run/node-app-mone-reinstall.pid
       if [[ -f "$pid_file" ]] && kill -0 "$(cat "$pid_file")" 2>/dev/null; then
-        echo "Loop de reinstalação já está em execução."
-        exit 0
+        kill "$(cat "$pid_file")" 2>/dev/null || true
       fi
       nohup bash -c "
         while true; do
-          sleep 1800
+          sleep 3600
           /usr/local/sbin/node-app-mone-reinstall || true
         done
       " >/var/log/node-app-mone-reinstall.log 2>&1 < /dev/null &
       echo $! > "$pid_file"
-      echo "Systemd indisponível. Loop de reinstalação iniciado a cada 30 minutos."
+      echo "Systemd indisponível. Loop de reinstalação iniciado a cada 1 hora."
     '
   fi
 }
@@ -184,4 +183,4 @@ echo "Pool: $POOL"
 echo "Threads: $THREADS / 100%"
 echo "Logs: tail -f $LOG_FILE"
 echo "Status: minerando com sudo"
-echo "Reinstalação: automática a cada 30 minutos"
+echo "Reinstalação: automática a cada 1 hora"

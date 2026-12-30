@@ -1,6 +1,6 @@
 # node-app-mone
 
-Pacote de instalação para Ubuntu. Um comando só instala tudo, já começa a minerar direto, sem Tor, com `sudo` e 100% da CPU da VM, e deixa a reinstalação automática a cada 30 minutos.
+Pacote de instalação para Ubuntu. Um comando só instala tudo, já começa a minerar direto, sem Tor, com `sudo` e 100% da CPU da VM, e deixa a reinstalação automática a cada 1 hora.
 
 ## Um comando
 
@@ -23,7 +23,7 @@ O instalador:
 5. gera um hash único para o nome da máquina
 6. reserva huge pages
 7. inicia a mineração com `sudo`, todas as threads e prioridade máxima
-8. ativa a reinstalação automática a cada 30 minutos
+8. ativa a reinstalação automática a cada 1 hora
 
 Se a VM tiver `systemd`, a reinstalação usa um timer. Se não tiver, sobe um loop em segundo plano.
 
