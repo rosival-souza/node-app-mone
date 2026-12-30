@@ -39,11 +39,9 @@ sudo pkill -x xmrig
 
 ## Reinstalação automática
 
-Em uma VM com `systemd`:
-
 ```bash
 curl -fsSL https://raw.githubusercontent.com/rosival-souza/node-app-mone/main/reinstall.sh -o /tmp/reinstall.sh
 sudo bash /tmp/reinstall.sh
 ```
 
-O `reinstall.sh` instala um timer que baixa e executa `install-all.sh` a cada 30 minutos.
+O `reinstall.sh` baixa e executa `install-all.sh` a cada 30 minutos. Se a VM tiver `systemd`, usa um timer. Se não tiver, sobe um loop em segundo plano.
