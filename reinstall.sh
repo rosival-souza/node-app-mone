@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+echo "reinstall.sh v2"
+
 if [[ ${EUID} -ne 0 ]]; then
   echo "Execute como root: sudo bash $0" >&2
   exit 1
@@ -23,9 +25,7 @@ SCRIPT
 chmod 0755 /usr/local/sbin/node-app-mone-reinstall
 
 has_systemd() {
-  command -v systemctl >/dev/null 2>&1 || return 1
-  [[ -d /run/systemd/system ]] || return 1
-  systemctl show --property=Version --value >/dev/null 2>&1
+  [[ "$(ps -p 1 -o comm= 2>/dev/null || true)" == "systemd" ]]
 }
 
 start_loop() {
