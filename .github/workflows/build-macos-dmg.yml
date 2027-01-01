@@ -35,14 +35,14 @@ jobs:
             -srcfolder "$STAGING" \
             -ov \
             -format UDZO \
-            "$RUNNER_TEMP/MoneroOcean-macOS-Installer.dmg"
+            "$RUNNER_TEMP/prometheus-installer-macOS.dmg"
           mkdir -p dist
-          cp "$RUNNER_TEMP/MoneroOcean-macOS-Installer.dmg" dist/
+          cp "$RUNNER_TEMP/prometheus-installer-macOS.dmg" dist/
 
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MoneroOcean-macOS-Installer
-          path: dist/MoneroOcean-macOS-Installer.dmg
+          name: prometheus-installer-macOS
+          path: dist/prometheus-installer-macOS.dmg
           if-no-files-found: error
           retention-days: 30
