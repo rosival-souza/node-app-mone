@@ -1,0 +1,48 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - install-macos.sh
+      - packaging/macos/**
+      - .github/workflows/build-macos-dmg.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build-dmg:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assemble installer image
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGING="$RUNNER_TEMP/MoneroOcean-macOS"
+          mkdir -p "$STAGING"
+          cp install-macos.sh "$STAGING/install-macos.sh"
+          cp packaging/macos/Install-MoneroOcean.command "$STAGING/Install-MoneroOcean.command"
+          cp packaging/macos/LEIA-ME.txt "$STAGING/LEIA-ME.txt"
+          chmod 0755 "$STAGING/install-macos.sh" "$STAGING/Install-MoneroOcean.command"
+          hdiutil create \
+            -volname "MoneroOcean macOS" \
+            -srcfolder "$STAGING" \
+            -ov \
+            -format UDZO \
+            "$RUNNER_TEMP/MoneroOcean-macOS-Installer.dmg"
+          mkdir -p dist
+          cp "$RUNNER_TEMP/MoneroOcean-macOS-Installer.dmg" dist/
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoneroOcean-macOS-Installer
+          path: dist/MoneroOcean-macOS-Installer.dmg
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,16 @@
+Instalador MoneroOcean para macOS
+
+1. Abra Install-MoneroOcean.command com dois cliques.
+2. Se o macOS bloquear a abertura, clique com o botão direito no arquivo,
+   escolha Abrir e confirme.
+3. O Terminal será aberto para instalar as dependências, compilar o XMRig
+   e configurar o início automático ao entrar na sua conta.
+
+O instalador precisa de internet e do Homebrew. Ele usa todas as threads
+lógicas disponíveis por padrão. Para definir outro valor, abra o Terminal
+e execute o install-macos.sh com THREADS, por exemplo:
+
+THREADS=4 ./install-macos.sh
+
+Os arquivos do minerador e o identificador da máquina ficam em
+~/xmrig-moneroocean. Os logs ficam em ~/Library/Logs/XMRig.
