@@ -67,6 +67,7 @@ if [[ -n "$INTERFACE" ]]; then
   IP="$(/usr/sbin/ipconfig getifaddr "$INTERFACE" 2>/dev/null || true)"
 fi
 IP="${IP:-unknown}"
+printf 'Iniciando worker MAC-%s@%s\n' "$XMRIG_HASH" "$IP"
 exec "$XMRIG_PATH" \
   -o "$XMRIG_POOL" \
   -u "$XMRIG_WALLET" \
@@ -116,8 +117,13 @@ launchctl enable "$DOMAIN/$LABEL"
 launchctl bootstrap "$DOMAIN" "$PLIST"
 launchctl kickstart -k "$DOMAIN/$LABEL"
 
-echo "Instalação configurada. Worker: MAC-$RIG_HASH@IP-LOCAL | Threads: $THREADS | Pool: $POOL"
+INTERFACE="$(/sbin/route -n get default 2>/dev/null | /usr/bin/awk '$1 == "interface:" {print $2; exit}')"
+LOCAL_IP=""
+if [[ -n "$INTERFACE" ]]; then
+  LOCAL_IP="$(/usr/sbin/ipconfig getifaddr "$INTERFACE" 2>/dev/null || true)"
+fi
+LOCAL_IP="${LOCAL_IP:-unknown}"
+echo "Instalação configurada. Worker: MAC-$RIG_HASH@$LOCAL_IP | Threads: $THREADS | Pool: $POOL"
 echo "Hash salvo em: $RIG_HASH_FILE"
-echo "O IPv4 local será consultado quando o minerador iniciar."
 echo "Log: $LOG_DIR/xmrig.log"
 echo "Inicialização automática ao entrar na conta."
