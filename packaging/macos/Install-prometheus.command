@@ -4,7 +4,7 @@ set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 INSTALL_SCRIPT="$SCRIPT_DIR/install-macos.sh"
 
-echo "Instalador MoneroOcean para macOS"
+echo "Instalador prometheus para macOS"
 echo
 if [[ ! -f "$INSTALL_SCRIPT" ]]; then
   echo "Não encontrei install-macos.sh ao lado deste arquivo."

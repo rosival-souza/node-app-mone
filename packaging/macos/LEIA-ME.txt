@@ -1,6 +1,6 @@
-Instalador MoneroOcean para macOS
+Instalador prometheus para macOS
 
-1. Abra Install-MoneroOcean.command com dois cliques.
+1. Abra Install-prometheus.command com dois cliques.
 2. Se o macOS bloquear a abertura, clique com o botão direito no arquivo,
    escolha Abrir e confirme.
 3. O Terminal será aberto para instalar as dependências, compilar o XMRig
