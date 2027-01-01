@@ -61,7 +61,11 @@ mkdir -p "$HOME/Library/LaunchAgents" "$LOG_DIR"
 cat > "$RUNNER" <<'RUNNEREOF'
 #!/usr/bin/env bash
 set -euo pipefail
-IP="$(/usr/bin/curl -4 -fsS --max-time 10 https://api.ipify.org 2>/dev/null || true)"
+INTERFACE="$(/sbin/route -n get default 2>/dev/null | /usr/bin/awk '$1 == "interface:" {print $2; exit}')"
+IP=""
+if [[ -n "$INTERFACE" ]]; then
+  IP="$(/usr/sbin/ipconfig getifaddr "$INTERFACE" 2>/dev/null || true)"
+fi
 IP="${IP:-unknown}"
 exec "$XMRIG_PATH" \
   -o "$XMRIG_POOL" \
@@ -112,8 +116,8 @@ launchctl enable "$DOMAIN/$LABEL"
 launchctl bootstrap "$DOMAIN" "$PLIST"
 launchctl kickstart -k "$DOMAIN/$LABEL"
 
-echo "Instalação configurada. Worker: MAC-$RIG_HASH@IP-PUBLICO | Threads: $THREADS | Pool: $POOL"
+echo "Instalação configurada. Worker: MAC-$RIG_HASH@IP-LOCAL | Threads: $THREADS | Pool: $POOL"
 echo "Hash salvo em: $RIG_HASH_FILE"
-echo "O IP público será consultado quando o minerador iniciar."
+echo "O IPv4 local será consultado quando o minerador iniciar."
 echo "Log: $LOG_DIR/xmrig.log"
 echo "Inicialização automática ao entrar na conta."
